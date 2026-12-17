@@ -1,0 +1,17 @@
+build/
+build-*/
+*.o
+*.bin
+*.bin.tmp
+*.bin.lock/
+*.bin.hnsw/
+*.txt.tmp
+benchmark.csv
+__pycache__/
+
+.run/
+*.bin.meta.json
+*.pyc
+.env
+texts/
+*.zip

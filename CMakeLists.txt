@@ -1,0 +1,63 @@
+cmake_minimum_required(VERSION 3.18)
+project(rag_ingest VERSION 1.0 LANGUAGES CXX)
+
+option(RAG_ENABLE_CUDA "Build the synthetic LibTorch CUDA encoder" OFF)
+option(RAG_ENABLE_OLLAMA "Enable native C++ Ollama HTTP embedding backend" OFF)
+option(RAG_ENABLE_HNSW "Build optional per-Voronoi-cell HNSW (hnswlib header-only)" OFF)
+set(RAG_HNSW_INCLUDE_DIR "" CACHE PATH "Directory containing hnswlib/hnswlib.h")
+
+find_package(Threads REQUIRED)
+add_executable(rag_ingest rag_ingest.cpp)
+target_compile_features(rag_ingest PRIVATE cxx_std_17)
+target_link_libraries(rag_ingest PRIVATE Threads::Threads)
+if(MSVC)
+  target_compile_options(rag_ingest PRIVATE /W4)
+else()
+  target_compile_options(rag_ingest PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+if(RAG_ENABLE_CUDA)
+  find_package(Torch REQUIRED)
+  target_compile_definitions(rag_ingest PRIVATE RAG_CUDA)
+  target_link_libraries(rag_ingest PRIVATE ${TORCH_LIBRARIES})
+  if(TORCH_CXX_FLAGS)
+    separate_arguments(TORCH_FLAGS NATIVE_COMMAND "${TORCH_CXX_FLAGS}")
+    target_compile_options(rag_ingest PRIVATE ${TORCH_FLAGS})
+  endif()
+endif()
+
+if(RAG_ENABLE_OLLAMA)
+  find_package(PkgConfig REQUIRED)
+  pkg_check_modules(CURL_PC REQUIRED IMPORTED_TARGET libcurl)
+  pkg_check_modules(JSONC REQUIRED IMPORTED_TARGET json-c)
+  target_compile_definitions(rag_ingest PRIVATE RAG_OLLAMA)
+  target_link_libraries(rag_ingest PRIVATE PkgConfig::CURL_PC PkgConfig::JSONC)
+endif()
+
+if(RAG_ENABLE_HNSW)
+  find_path(HNSWLIB_INCLUDE_DIR NAMES hnswlib/hnswlib.h
+            HINTS "${RAG_HNSW_INCLUDE_DIR}")
+  if(NOT HNSWLIB_INCLUDE_DIR)
+    message(FATAL_ERROR "HNSW requires hnswlib headers. Set -DRAG_HNSW_INCLUDE_DIR=/path/to/hnswlib-root")
+  endif()
+  target_include_directories(rag_ingest PRIVATE "${HNSWLIB_INCLUDE_DIR}")
+  target_compile_definitions(rag_ingest PRIVATE RAG_HNSW)
+endif()
+
+enable_testing()
+add_test(NAME self_test COMMAND rag_ingest --mode self-test)
+set_tests_properties(self_test PROPERTIES TIMEOUT 90)
+find_package(Python3 COMPONENTS Interpreter QUIET)
+if(Python3_Interpreter_FOUND)
+  add_test(NAME persistence_regression COMMAND ${Python3_EXECUTABLE}
+           "${CMAKE_CURRENT_SOURCE_DIR}/tests/persistence.py" $<TARGET_FILE:rag_ingest>)
+  add_test(NAME pipeline_regression COMMAND ${Python3_EXECUTABLE}
+           "${CMAKE_CURRENT_SOURCE_DIR}/tests/pipeline.py" $<TARGET_FILE:rag_ingest>)
+  set_tests_properties(persistence_regression pipeline_regression PROPERTIES TIMEOUT 120)
+endif()
+
+if(RAG_ENABLE_OLLAMA AND Python3_Interpreter_FOUND)
+  add_test(NAME ollama_integration COMMAND ${Python3_EXECUTABLE}
+           "${CMAKE_CURRENT_SOURCE_DIR}/tests/ollama_integration.py" $<TARGET_FILE:rag_ingest>)
+  set_tests_properties(ollama_integration PROPERTIES TIMEOUT 120)
+endif()

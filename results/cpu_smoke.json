@@ -1,0 +1,96 @@
+{
+  "scope": "CPU smoke timings, not CUDA A/B/C benchmark",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "runs": [
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.008999268,
+      "training_partition_seconds": 0.078407338,
+      "wall_seconds": 0.278428762,
+      "threads": 1,
+      "repeat": 0
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.007926283,
+      "training_partition_seconds": 0.078670284,
+      "wall_seconds": 0.329431239,
+      "threads": 1,
+      "repeat": 1
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.008519672,
+      "training_partition_seconds": 0.073376828,
+      "wall_seconds": 0.275970323,
+      "threads": 1,
+      "repeat": 2
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.007405819,
+      "training_partition_seconds": 0.042382638,
+      "wall_seconds": 0.264346254,
+      "threads": 2,
+      "repeat": 0
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.008599677,
+      "training_partition_seconds": 0.039802176,
+      "wall_seconds": 0.248094733,
+      "threads": 2,
+      "repeat": 1
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.00927892,
+      "training_partition_seconds": 0.044497751,
+      "wall_seconds": 0.246696766,
+      "threads": 2,
+      "repeat": 2
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.007871821,
+      "training_partition_seconds": 0.031721635,
+      "wall_seconds": 0.26317151,
+      "threads": 4,
+      "repeat": 0
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.012209445,
+      "training_partition_seconds": 0.033364481,
+      "wall_seconds": 0.266464104,
+      "threads": 4,
+      "repeat": 1
+    },
+    {
+      "backend": "cpu-test",
+      "documents": 100,
+      "vectors": 500,
+      "ingestion_seconds": 0.007855577,
+      "training_partition_seconds": 0.021836451,
+      "wall_seconds": 0.249608138,
+      "threads": 4,
+      "repeat": 2
+    }
+  ]
+}

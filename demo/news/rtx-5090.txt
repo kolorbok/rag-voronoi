@@ -1,0 +1,1 @@
+A hardware mod for the NVIDIA RTX 5090 replaces the 12V-2x6 connector with four 8-pin PCIe power connectors to reduce current per wire.
