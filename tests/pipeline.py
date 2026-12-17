@@ -92,3 +92,34 @@ with tempfile.TemporaryDirectory() as tmp:
         assert not path.exists() and not pathlib.Path(str(path) + ".tmp").exists()
 
 print("PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation")
+
+# A full bootstrap must be independent of producer arrival and router order.
+# Keep K-Means serial here to isolate scheduling from FP reduction order.
+with tempfile.TemporaryDirectory() as tmp:
+    indexes = []
+    for workers in (1, 4):
+        path = pathlib.Path(tmp) / f"full-{workers}.bin"
+        build(path, docs=105, cpu_threads=workers, router_threads=workers,
+              kmeans_threads=1, bootstrap_rows=525)
+        indexes.append(path.read_bytes())
+    assert indexes[0] == indexes[1], "schedule-dependent full bootstrap"
+print("PASS full bootstrap with 1 and 4 producers/routers")
+
+if sys.platform.startswith("linux"):
+    import resource
+    import signal
+
+    def restrict_output():
+        signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+        resource.setrlimit(resource.RLIMIT_FSIZE, (4096,4096))
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = pathlib.Path(tmp) / 'short.bin'
+        proc = subprocess.run([app, '--mode', 'pipeline', '--total-files', '25',
+                               '--cpu-threads','2','--output',str(path)],
+                              capture_output=True, text=True, timeout=45,
+                              preexec_fn=restrict_output)
+        assert proc.returncode > 0 and not proc.stdout.strip(), proc
+        assert 'iostream' in proc.stderr or 'write' in proc.stderr or 'filebuf' in proc.stderr, proc.stderr
+        assert not list(path.parent.iterdir()), list(path.parent.iterdir())
+    print('PASS file size limit: failed write leaves no index, temp file or lock')

@@ -1,0 +1,9 @@
+PASS batch accumulation with capacity 1
+PASS IVF-Flat full-probe, coverage, empty clusters and ties
+PASS 18 CPU ingestion cases
+PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation
+PASS full bootstrap with 1 and 4 producers/routers
+PASS persistence, corruption rejection, output preservation and query input
+PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation
+PASS full bootstrap with 1 and 4 producers/routers
+PASS file size limit: failed write leaves no index, temp file or lock

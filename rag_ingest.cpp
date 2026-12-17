@@ -1702,12 +1702,15 @@ RoutingResult route_stream(EmbeddingArena& arena, ThreadSafeQueue<std::vector<si
         result.bootstrap_rows += batches.front().size();
         warm_batches.push_back(std::move(batches.front()));
     }
+    // With a full bootstrap every row has been published. Canonicalize the
+    // training order so producer scheduling cannot change K-Means++ sampling.
     const Tick train_start = SteadyClock::now();
     EmbeddingArena training(result.bootstrap_rows, Vector(arena.front().size()));
     size_t pos = 0;
     for (const auto& batch : warm_batches)
         for (size_t row : batch) {
-            std::copy(arena[row].begin(), arena[row].end(), training[pos].begin());
+            const size_t source = result.bootstrap_rows == expected ? pos : row;
+            std::copy(arena[source].begin(), arena[source].end(), training[pos].begin());
             ++pos;
         }
     FlatIndex learned;
@@ -1742,8 +1745,9 @@ RoutingResult route_stream(EmbeddingArena& arena, ThreadSafeQueue<std::vector<si
                 std::lock_guard<std::mutex> lock(router_log_mutex);
                 std::cerr << "[ROUTER " << t << "] start\n";
             }
-            if (t == 0)
-                for (const auto& batch : warm_batches) route_batch(t, batch);
+            // Each bootstrap batch has one owner, even in offline runs.
+            for (size_t i = t; i < warm_batches.size(); i += threads)
+                route_batch(t, warm_batches[i]);
             for (;;) {
                 auto batches = ready.pop_batch(4);
                 if (batches.empty()) break;
@@ -1808,7 +1812,7 @@ void verify_partition(const FlatIndex& index, size_t threads) {
         }
     for (unsigned char x : seen)
         if (x != 1) throw std::runtime_error("missing final row");
-    // Validate nearest-center membership, not only coverage.
+    // Validate vector norms in addition to coverage.
     parallel_blocks(index.vectors.size(), threads, [&](size_t, size_t first, size_t last) {
         for (size_t row = first; row < last; ++row) {
             auto vector = index.vectors[row];

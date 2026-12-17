@@ -12,6 +12,7 @@ case "${1:-offline}" in
  check) cpu; build/rag_ingest --mode self-test; python3 tests/persistence.py build/rag_ingest; python3 tests/pipeline.py build/rag_ingest; python3 demo/run.py ;;
  bench) cpu; temp=$(mktemp -d); trap 'rm -rf "$temp"' EXIT
  build/rag_ingest --mode pipeline --backend cpu --total-files 1000 --clusters 8 --output "$temp/test.bin" --seed 42
+ build/rag_ingest --mode query --index "$temp/test.bin" --query-row 0 --nprobe 8 --top-k 3
  build/rag_ingest --mode retrieval-benchmark --index "$temp/test.bin" --queries 50 --threads 4 ;;
  live|chat) mode=$1; shift
  if [[ ! -x build-ollama/rag_ingest || rag_ingest.cpp -nt build-ollama/rag_ingest ]]; then

@@ -1,0 +1,9 @@
+{"mode":"pipeline","backend":"cpu","index_backend":"flat","documents":1000,"vectors":5000,"embedding_dim":1024,"batches":40,"batch_fill":0.9765625,"cpu_workers":6,"router_workers":2,"bootstrap_rows":1024,"embedding_seconds":0.0238899,"ingestion_seconds":0.1126911,"kmeans_seconds":0.06074468,"routing_seconds":0.02007669,"finalize_seconds":0.01052328,"hnsw_build_seconds":4e-08,"save_seconds":0.06839335,"wall_seconds":0.1916077,"documents_per_sec":5218.996,"chunks_per_sec":26094.98,"producer_parse_cpu_seconds":0.003363996,"producer_enqueue_wait_cpu_seconds":0.02381016,"ingest_queue_peak":4096,"ready_queue_peak":16,"min_cell":580,"max_cell":665,"empty_cells":0,"index_bytes":21325568}
+0 0 0 1
+3622 724 2 0.110791197
+4766 953 1 0.100572195
+nprobe,queries,recall,p50_ms,p95_ms,p99_ms,qps
+1,50,0.17,0.642601,0.762068,0.795016,1536.3
+2,50,0.316,0.822147,1.02874,1.51012,1188.46
+4,50,0.572,1.02976,1.98173,2.87068,882.883
+8,50,1,1.82442,2.38662,2.5369,531.726

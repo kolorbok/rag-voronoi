@@ -1,0 +1,21 @@
+PASS batch accumulation with capacity 1
+PASS IVF-Flat full-probe, coverage, empty clusters and ties
+PASS 18 CPU ingestion cases
+PASS persistence, corruption rejection, output preservation and query input
+PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation
+PASS full bootstrap with 1 and 4 producers/routers
+PASS file size limit: failed write leaves no index, temp file or lock
+Offline: term counts, C++ IVF-Flat, no neural model
+Indexed 12 passages in 4 cells
+
+How many 5G users does India aim to reach by 2030?
+2 - - 0.56148988	india-5g.txt | India aims to reach one billion 5G users by 2030. The report puts the starting figure at 550 million users and also discusses 6G networks.
+9 - - 0.101015247	starlink.txt | Reliance welcomed competition from Starlink in India while Jio awaited approval for satellite services.
+
+Which power connectors does the RTX 5090 mod use?
+7 - - 0.50917507	rtx-5090.txt | A hardware mod for the NVIDIA RTX 5090 replaces the 12V-2x6 connector with four 8-pin PCIe power connectors to reduce current per wire.
+11 - - 0.203653276	trade.txt | A report examines the long-term economic effects of the Comprehensive Economic and Trade Agreement (CETA) between India and the UK.
+
+How much did Atelier lend for Griffin House?
+1 - - 0.436435789	griffin-house.txt | Atelier provided a £46.1 million loan to Sheen Lane Developments for the purchase and conversion of Griffin House in Hammersmith.
+9 - - 0.133630618	starlink.txt | Reliance welcomed competition from Starlink in India while Jio awaited approval for satellite services.

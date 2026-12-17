@@ -1,0 +1,9 @@
+PASS batch accumulation with capacity 1
+PASS IVF-Flat full-probe, coverage, empty clusters and ties
+PASS 18 CPU ingestion cases
+{"mode":"pipeline","backend":"cpu","index_backend":"flat","documents":300,"vectors":1500,"embedding_dim":1024,"batches":12,"batch_fill":0.9765625,"cpu_workers":6,"router_workers":2,"bootstrap_rows":128,"embedding_seconds":0.04355897,"ingestion_seconds":0.2767758,"kmeans_seconds":0.1816604,"routing_seconds":0.07222873,"finalize_seconds":0.01928828,"hnsw_build_seconds":3.31e-07,"save_seconds":0.07827273,"wall_seconds":0.3743371,"documents_per_sec":801.4166,"chunks_per_sec":4007.083,"producer_parse_cpu_seconds":0.01380125,"producer_enqueue_wait_cpu_seconds":1.481263,"ingest_queue_peak":1,"ready_queue_peak":1,"min_cell":165,"max_cell":226,"empty_cells":0,"index_bytes":6420692}
+PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation
+PASS full bootstrap with 1 and 4 producers/routers
+PASS streaming pipeline, deterministic mapping, binary CRC, retrieval, fault propagation
+PASS full bootstrap with 1 and 4 producers/routers
+PASS file size limit: failed write leaves no index, temp file or lock
